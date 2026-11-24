@@ -35,6 +35,16 @@ $exitcode = 0;
 \Ease\Locale::singleton('cs_CZ', '../i18n', 'abraflexi-email-importer');
 \Ease\Logger\Regent::singleton();
 
+// The php-imap dependency may pull the module of another PHP version than the one
+// running this script; without it PHP fails on an obscure undefined OP_READONLY.
+if (\extension_loaded('imap') === false) {
+    $message = sprintf(_('PHP extension imap is not loaded, install php%s-imap'), \PHP_MAJOR_VERSION.'.'.\PHP_MINOR_VERSION);
+    fwrite(\STDERR, $message.\PHP_EOL);
+    file_put_contents($destination, json_encode(['exitcode' => 1, 'error' => $message], \JSON_UNESCAPED_UNICODE));
+
+    exit(1);
+}
+
 try {
     $imp = new MailImporter();
 } catch (\Throwable $ex) {
