@@ -49,6 +49,26 @@ class Convertor extends Parser
     private array $configuration = [];
 
     /**
+     * Convert DOM node to array and return its first element.
+     *
+     * @return array<mixed>
+     */
+    private static function domToFirstArray(\DOMNode $node): array
+    {
+        $parsed = self::domToArray($node);
+
+        if (\is_array($parsed)) {
+            $first = current($parsed);
+
+            if (\is_array($first)) {
+                return $first;
+            }
+        }
+
+        return [];
+    }
+
+    /**
      * Convert Dom based invoice Payment Element to Array.
      *
      * @param \DOMNodeList $payment
@@ -58,9 +78,9 @@ class Convertor extends Parser
     public static function domPaymentMeansToArray($payment): array
     {
         $paymentArray = [];
-        $paymentArrayRaw = current(self::domToArray($payment->item(0)));
+        $paymentArrayRaw = self::domToFirstArray($payment->item(0));
 
-        $paymentArray['datSplat'] = $paymentArrayRaw['Details']['PaymentDueDate'];
+        $paymentArray['datSplat'] = $paymentArrayRaw['Details']['PaymentDueDate'] ?? '';
 
         return $paymentArray;
     }
@@ -75,7 +95,7 @@ class Convertor extends Parser
     public function domSuplierToArray($suplier)
     {
         $suplierArray = [];
-        $suplierArrayRaw = current(self::domToArray($suplier->item(0)));
+        $suplierArrayRaw = self::domToFirstArray($suplier->item(0));
 
         $suplierArray['nazev'] = $suplierArrayRaw['PartyName']['Name'];
         $suplierArray['ulice'] = $suplierArrayRaw['PostalAddress']['StreetName'].' '.$suplierArrayRaw['PostalAddress']['BuildingNumber'];
@@ -108,7 +128,7 @@ class Convertor extends Parser
         $customerArray = [];
 
         if ($customer->count()) {
-            $customerArrayRaw = current(self::domToArray($customer->item(0)));
+            $customerArrayRaw = self::domToFirstArray($customer->item(0));
             $customerArray['nazev'] = $customerArrayRaw['PartyName']['Name'];
             $customerArray['ulice'] = $customerArrayRaw['PostalAddress']['StreetName'].' '.(empty($customerArrayRaw['PostalAddress']['BuildingNumber']) ? '' : $customerArrayRaw['PostalAddress']['BuildingNumber']);
             $customerArray['mesto'] = $customerArrayRaw['PostalAddress']['CityName'];

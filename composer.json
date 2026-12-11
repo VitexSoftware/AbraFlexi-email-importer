@@ -9,6 +9,7 @@
   ],
   "minimum-stability": "dev",
   "require": {
+    "php": ">=8.2",
     "ext-imap": "*",
     "ext-zip": "*",
     "spojenet/flexibee": "^3.7",
@@ -17,7 +18,7 @@
     "lightools/xml": "^3.0"
   },
   "require-dev": {
-    "phpunit/phpunit": "*",
+    "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0",
     "phpstan/phpstan": "*",
     "friendsofphp/php-cs-fixer": "^3.95",
     "ergebnis/composer-normalize": "^2.51",

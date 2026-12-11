@@ -49,12 +49,13 @@ class Mailboxer extends Mailbox
      * @var array<string>
      */
     protected array $filesToClean = [];
-    private string $mlogin;
-    private string $mailbox;
-    private string $mport;
-    private string $mserver;
-    private string $mpassword;
+    private string $mlogin = '';
+    private string $mailbox = 'INBOX';
+    private string $mport = '143';
+    private string $mserver = 'localhost';
+    private string $mpassword = '';
     private string $moptions = 'notls';
+    private string $msklad = '';
 
     /**
      * List of attachments.

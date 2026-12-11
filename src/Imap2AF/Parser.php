@@ -62,7 +62,13 @@ class Parser extends \Ease\Sand
     public function cleanUp(array $invoiceFiles): void
     {
         foreach ($invoiceFiles as $invoiceID => $invoiceExtID) {
-            $fileToDelete = $this->invoiceFiles[$invoiceExtID];
+            $fileToDelete = $this->invoiceFiles[$invoiceExtID] ?? null;
+
+            if ($fileToDelete === null) {
+                $this->addStatusMessage(sprintf('Invoice %s file not found', $invoiceExtID), 'warning');
+
+                continue;
+            }
 
             if (unlink($fileToDelete)) {
                 $this->addStatusMessage(sprintf(
