@@ -21,7 +21,7 @@
     "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0",
     "phpstan/phpstan": "*",
     "friendsofphp/php-cs-fixer": "^3.95",
-    "ergebnis/composer-normalize": "^2.51",
+    "ergebnis/composer-normalize": "^2.52",
     "ergebnis/php-cs-fixer-config": "^6.61"
   },
   "autoload": {
